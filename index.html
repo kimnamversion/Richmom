@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="리치맘 무료 도구 — 한 건 팔 때 남는 돈을 계산하는 마진 계산기와 설치 없이 바로 하는 숫자 퍼즐 게임. 회원가입·설치·결제 없이 무료로 씁니다.">
+<meta property="og:title" content="리치맘 무료 도구 — 마진 계산기 · 숫자 퍼즐">
+<meta property="og:description" content="온라인 셀러를 위한 무료 마진 계산기와 바로 플레이하는 숫자 퍼즐. 설치·회원가입 없이 무료.">
+<meta property="og:type" content="website">
+<title>리치맘 무료 도구 — 마진 계산기 · 숫자 퍼즐</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f766e'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --ink:#111827;
+    --sub:#4b5563;
+    --muted:#6b7280;
+    --line:#e5e7eb;
+    --brand:#0f766e;
+    --brand-soft:#e6f4f1;
+    --warm:#f0955a;
+    --warm-soft:#fff1e6;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 28px rgba(16,24,40,.06);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 520px at 8% -10%, #e6f4f1 0%, rgba(230,244,241,0) 62%),
+      radial-gradient(820px 520px at 102% 4%, #fff1e6 0%, rgba(255,241,230,0) 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    letter-spacing:-0.01em;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{padding:56px 0 8px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:.02em;
+    color:var(--brand);background:var(--brand-soft);
+    border:1px solid #d6ece6;border-radius:999px;padding:6px 14px;
+  }
+  h1{margin:18px 0 10px;font-size:clamp(26px,5vw,38px);line-height:1.32;letter-spacing:-0.025em}
+  h1 .accent{color:var(--brand)}
+  .lead{margin:0;max-width:640px;color:var(--sub);font-size:clamp(15px,2.4vw,17px)}
+  .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+  .meta li{
+    font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:5px 12px;
+  }
+  main{padding:28px 0 8px}
+  .grid{display:grid;gap:18px;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+  @media(min-width:760px){ .grid{grid-template-columns:1fr 1fr} }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:26px;display:flex;flex-direction:column;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-2px);border-color:#d8e3e0;box-shadow:0 2px 4px rgba(16,24,40,.05),0 16px 36px rgba(16,24,40,.09)}
+  .card .tag{
+    align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:4px 11px;margin-bottom:14px;
+  }
+  .card.tool .tag{color:var(--brand);background:var(--brand-soft);border:1px solid #d6ece6}
+  .card.game .tag{color:#b4530f;background:var(--warm-soft);border:1px solid #f7dcc4}
+  .card h2{margin:0 0 8px;font-size:20px;letter-spacing:-0.02em}
+  .card p{margin:0 0 16px;color:var(--sub);font-size:15px}
+  .card ul{margin:0 0 22px;padding-left:18px;color:var(--muted);font-size:14px}
+  .card ul li{margin:4px 0}
+  .btn{
+    margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:12px 18px;border-radius:12px;text-decoration:none;
+    font-weight:700;font-size:15.5px;border:1px solid transparent;
+  }
+  .card.tool .btn{background:var(--brand);color:#fff}
+  .card.tool .btn:hover{background:#0c655e}
+  .card.game .btn{background:var(--warm);color:#3f2413}
+  .card.game .btn:hover{background:#e8874a}
+  .btn:focus-visible,.card a:focus-visible{outline:3px solid #93c5bd;outline-offset:2px}
+  section.about{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  section.about h2{margin:0 0 10px;font-size:18px;letter-spacing:-0.02em}
+  section.about p{margin:0 0 10px;color:var(--sub);font-size:15px}
+  section.about p:last-child{margin-bottom:0}
+  footer{padding:34px 0 56px;color:var(--muted);font-size:13.5px}
+  footer p{margin:4px 0}
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;border-radius:0 0 10px 0;z-index:50}
+  .skip:focus{left:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#tools">본문으로 바로 가기</a>
+
+<header class="wrap">
+  <span class="eyebrow">리치맘 무료 도구</span>
+  <h1>돈 계산은 <span class="accent">정확하게</span>,<br>쉬는 시간엔 <span class="accent">숫자 퍼즐</span>.</h1>
+  <p class="lead">회원가입도, 설치도, 결제도 없습니다. 링크를 누르면 그 자리에서 바로 쓸 수 있는 두 가지 무료 도구입니다.</p>
+  <ul class="meta">
+    <li>100% 무료</li>
+    <li>설치·로그인 없음</li>
+    <li>휴대폰·PC 모두 지원</li>
+    <li>입력값은 내 브라우저에만</li>
+  </ul>
+</header>
+
+<main class="wrap" id="tools">
+  <ul class="grid">
+    <li class="card tool">
+      <span class="tag">무료 웹도구</span>
+      <h2>마진 계산기</h2>
+      <p>한 건 팔면 실제로 얼마가 남는지 바로 확인하세요. 판매가·원가·배송비만 넣으면 순수익과 마진율이 실시간으로 바뀝니다.</p>
+      <ul>
+        <li>크몽·스마트스토어·쿠팡·자사몰 프리셋 7종</li>
+        <li>수수료·부가세 반영한 순수익·마진율·ROI</li>
+        <li>목표 마진을 남기는 최소 판매가 역산</li>
+      </ul>
+      <a class="btn" href="./margin-calculator/">마진 계산기 열기 →</a>
+    </li>
+
+    <li class="card game">
+      <span class="tag">무료 미니게임</span>
+      <h2>숫자 머지</h2>
+      <p>같은 숫자를 밀어서 합치는 4×4 숫자 퍼즐. 스와이프나 방향키로 바로 시작하고 2048에 도전해 보세요.</p>
+      <ul>
+        <li>스와이프 · 방향키 · 버튼 모두 지원</li>
+        <li>한 수에 여러 번 합치면 콤보 배수</li>
+        <li>최고 점수는 기기에 저장, 오프라인도 동작</li>
+      </ul>
+      <a class="btn" href="./number-merge/">숫자 머지 플레이 →</a>
+    </li>
+  </ul>
+
+  <section class="about">
+    <h2>이 도구들에 대해</h2>
+    <p>두 페이지 모두 파일 몇 개로 이루어진 정적 웹페이지입니다. 서버로 보내는 정보가 없고, 회원가입이나 쿠키도 쓰지 않습니다. 마진 계산기에 입력한 판매가·원가는 내 브라우저 밖으로 나가지 않으며, 숫자 머지의 최고 점수도 내 기기에만 저장됩니다.</p>
+    <p>수수료율은 2026년 12월 기준 공개 요율을 참고해 넣어 두었습니다. 실제 정산 금액은 판매처 정책과 부가세 처리 방식에 따라 달라질 수 있으니, 최종 확인은 각 플랫폼의 정산 내역으로 해 주세요.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>리치맘 무료 도구 · 2026</p>
+  <p>마진 계산기와 숫자 머지는 무료로 제공되며, 어떤 정보도 수집하지 않습니다.</p>
+</footer>
+</body>
+</html>
