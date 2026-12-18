@@ -5,7 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="판매가, 원가, 배송비, 플랫폼 수수료, 광고비, 부가세를 넣으면 한 건당 순수익·마진율·ROI·손익분기 판매가를 바로 계산합니다.">
 <meta name="theme-color" content="#0f766e">
+<link rel="canonical" href="https://kimnamversion.github.io/Richmom/margin-calculator/">
+<meta property="og:title" content="마진 계산기 | 리치맘 무료 도구">
+<meta property="og:description" content="판매가·원가·배송비·수수료·광고비·부가세를 넣으면 순수익·마진율·ROI·손익분기 판매가를 바로 계산합니다. 설치·회원가입·결제 없이 무료.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kimnamversion.github.io/Richmom/margin-calculator/">
+<meta property="og:site_name" content="RICH MOM · 리치맘 무료 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
 <title>마진 계산기 | 리치맘 무료 도구</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f766e'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<!-- ============================================================
+     [분석 설정 슬롯] — 현재 비활성(외부 요청 0건)
+     · GA4 측정 ID(G-로 시작)를 받으면 아래 RICHMOM_GA4_ID 값 한 곳에만 넣으세요.
+     · 값이 비어 있으면 gtag 스크립트를 불러오지 않습니다(가짜 ID 없음).
+     · 유입 주소의 utm_source·utm_medium·utm_campaign·utm_content·utm_term은
+       이 탭의 sessionStorage("richmom.utm.v1")에만 기록합니다(서버 전송 없음).
+     ============================================================ -->
+<script>
+window.RICHMOM_GA4_ID = ""; /* ← GA4 측정 ID를 여기에 1줄로 입력: 예 "G-AB12CD34EF" */
+(function () {
+  "use strict";
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+    var utm = {};
+    for (var i = 0; i < keys.length; i++) {
+      var v = q.get(keys[i]);
+      if (v) utm[keys[i]] = v;
+    }
+    if (Object.keys(utm).length) {
+      sessionStorage.setItem("richmom.utm.v1", JSON.stringify({
+        ts: Date.now(),
+        path: window.location.pathname,
+        utm: utm,
+        ref: document.referrer || ""
+      }));
+    }
+  } catch (e) {}
+  var id = String(window.RICHMOM_GA4_ID || "").replace(/^\s+|\s+$/g, "");
+  if (/^G-[A-Z0-9]{4,}$/.test(id)) {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", id);
+  }
+})();
+</script>
 <style>
   :root{
     color-scheme: light;
@@ -49,10 +99,19 @@
     font-size:14px;font-weight:800;letter-spacing:-0.03em
   }
   .brand-sub{font-weight:600;font-size:13px;color:var(--muted);padding-left:9px;border-left:1px solid var(--line)}
+  a.brand{text-decoration:none;color:inherit}
   .top-meta{font-size:12.5px;color:var(--muted)}
+  .top-actions{display:flex;align-items:center;gap:8px}
+  .top-link{display:inline-flex;align-items:center;min-height:34px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--sub);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .top-link:hover{border-color:#cbd5d3;background:#f8faf9}
+  .top-share{appearance:none;display:inline-flex;align-items:center;min-height:34px;padding:6px 11px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .top-share:hover{filter:brightness(1.06)}
+  .top-link:focus-visible,.top-share:focus-visible{outline:2px solid #93c5bd;outline-offset:2px}
+  @media (max-width:560px){
+    .top-meta{display:none}
+  }
   @media (max-width:430px){
     .brand-sub{display:none}
-    .top-meta{font-size:11.5px}
   }
 
   /* intro */
@@ -197,18 +256,42 @@
   .src td.num{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
   .tiny{font-size:12px;color:var(--muted);margin:10px 0 0}
 
-  /* footer */
-  .site-footer{margin:26px 0 44px}
-  .footer-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
-  .footer-card h2{margin:0 0 8px;font-size:16px}
-  .footer-card p{margin:0 0 8px;font-size:13.5px;color:var(--sub)}
-  .footer-grid{display:grid;gap:20px}
-  @media (min-width:760px){ .footer-grid{grid-template-columns:1.4fr 1fr} }
-  .contact{border-left:3px solid var(--brand-soft);padding-left:14px}
-  .contact h3{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--brand)}
-  .contact p{margin:0;font-size:13px;color:var(--sub)}
-  .contact .small{margin-top:8px;font-size:12px;color:var(--muted)}
-  .copyright{margin:14px 2px 0;font-size:12px;color:var(--muted)}
+  /* 서비스·채널 CTA */
+  .cta-grid{display:grid;gap:12px;grid-template-columns:1fr}
+  @media (min-width:720px){ .cta-grid{grid-template-columns:1fr 1fr} }
+  .cta-item{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfdfd}
+  .cta-badge{display:inline-block;font-size:11.5px;font-weight:700;color:#92400e;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:3px 9px;margin-bottom:8px}
+  .cta-item h3{margin:0 0 4px;font-size:15.5px;letter-spacing:-0.01em}
+  .cta-item p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+  .cta-channels{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .cta-channels p{margin:0 0 10px;font-size:14px;color:var(--sub)}
+  .cta-btns{display:flex;flex-wrap:wrap;gap:10px}
+  .cta-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .cta-link:hover{border-color:#cbd5d3;background:#f8faf9}
+  .cta-link:focus-visible{outline:3px solid #93c5bd;outline-offset:2px}
+
+  /* RICH MOM 공통 푸터 */
+  .rm-footer{margin:36px auto 0;max-width:1080px;width:100%;padding:0 20px 44px;box-sizing:border-box;color:#4b5563;font-size:13px;line-height:1.6;text-align:left}
+  .rm-footer-card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px rgba(16,24,40,.06)}
+  .rm-footer-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+  .rm-brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#111827;font-weight:800}
+  .rm-mark{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#0f766e;color:#fff;font-size:13px;font-weight:800}
+  .rm-brand-name{letter-spacing:.08em;font-size:14px;font-weight:800}
+  .rm-brand-sub{font-weight:600;font-size:12px;color:#6b7280}
+  .rm-footer-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .rm-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 12px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;color:#374151;font:inherit;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer}
+  .rm-btn:hover{border-color:#cbd5d3;background:#f8faf9}
+  .rm-btn:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
+  .rm-about{margin-top:14px;padding-top:12px;border-top:1px solid #eef1f4}
+  .rm-about p{margin:0 0 6px;font-size:12.5px;color:#4b5563}
+  .rm-about .rm-tiny{font-size:12px;color:#6b7280}
+  .rm-nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;padding-top:12px;border-top:1px solid #eef1f4}
+  .rm-nav a{color:#0f766e;font-weight:700;font-size:13px;text-decoration:none}
+  .rm-nav a:hover{text-decoration:underline}
+  .rm-channels{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .rm-channels a{display:inline-flex;align-items:center;min-height:34px;padding:6px 11px;border-radius:999px;background:#e6f4f1;border:1px solid #d6ece6;color:#0f766e;font-weight:700;font-size:12.5px;text-decoration:none}
+  .rm-channels a:hover{background:#d9efe9}
+  .rm-copy{margin:12px 0 0;font-size:12px;color:#6b7280}
   @media (prefers-reduced-motion:reduce){ *{transition:none !important} }
 </style>
 </head>
@@ -217,12 +300,16 @@
 
 <header class="top">
   <div class="wrap top-inner">
-    <div class="brand">
+    <a class="brand" href="https://kimnamversion.github.io/Richmom/" aria-label="리치맘 무료 도구 홈으로">
       <span class="mark" aria-hidden="true">리</span>
       <span>리치맘</span>
       <span class="brand-sub">무료 도구</span>
+    </a>
+    <div class="top-actions">
+      <span class="top-meta">수수료 기준 2026. 12.</span>
+      <a class="top-link" href="https://kimnamversion.github.io/Richmom/">← 도구 홈</a>
+      <button type="button" class="top-share" data-rm-share>공유</button>
     </div>
-    <div class="top-meta">수수료 기준 2026. 12.</div>
   </div>
 </header>
 
@@ -402,24 +489,60 @@
       </div>
     </div>
   </section>
-</main>
 
-<footer class="wrap site-footer">
-  <div class="footer-card">
-    <div class="footer-grid">
-      <div>
-        <h2>리치맘 소개</h2>
-        <p>리치맘은 1인 사업자와 소규모 셀러가 가격과 수익 구조를 스스로 확인할 수 있도록 실무 도구를 만듭니다.</p>
-        <p>이 계산기는 회원가입도, 설치도 필요 없습니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산되며, 어디에도 저장되지 않습니다.</p>
-        <p class="tiny">계산 결과는 참고용입니다. 실제 정산 금액은 판매처 정산 내역과 세무 안내를 기준으로 확인해 주세요.</p>
-      </div>
-      <div class="contact">
-        <h3>문의·기능 제안</h3>
-        <p>추가했으면 하는 기능이나 계산 결과가 이상한 부분은 리치맘 앱 채팅으로 알려 주세요. 확인해서 다음 버전에 반영하겠습니다.</p>
-        <p class="small">현재 문의 창구는 리치맘 앱 채팅 하나입니다.</p>
+  <!-- 서비스·채널 CTA -->
+  <section class="card cta" id="next" aria-labelledby="cta-title" style="margin-top:18px">
+    <h2 id="cta-title">계산 다음에 — 리치맘 서비스</h2>
+    <p class="card-sub">아래 서비스는 지금 크몽 심사 중입니다. 판매가 열리면 이 페이지에서 바로 연결합니다.</p>
+    <div class="cta-grid">
+      <article class="cta-item">
+        <span class="cta-badge">크몽 심사 오픈 준비 중</span>
+        <h3>셀러 정산 노트</h3>
+        <p>마진·실효 수수료·정산 대사 엑셀 — 이 계산기로 확인한 한 건당 수익을 엑셀에서 관리하는 템플릿입니다.</p>
+      </article>
+      <article class="cta-item">
+        <span class="cta-badge">크몽 심사 오픈 준비 중</span>
+        <h3>만세력 사주팔자 계산기</h3>
+        <p>무설치 HTML·오행 개수 — 생년월일시로 만세력과 오행 개수를 바로 계산하는 도구입니다.</p>
+      </article>
+    </div>
+    <div class="cta-channels">
+      <p>새 도구와 서비스 오픈 소식은 채널에서 먼저 전해요.</p>
+      <div class="cta-btns">
+        <a class="cta-link" href="https://www.youtube.com/@aesops_office?utm_source=richmom_tools&amp;utm_medium=referral&amp;utm_campaign=margin_calculator" target="_blank" rel="noopener">▶ 유튜브 「이솝의 사무실」</a>
+        <a class="cta-link" href="https://www.instagram.com/rich_mom272/?utm_source=richmom_tools&amp;utm_medium=referral&amp;utm_campaign=margin_calculator" target="_blank" rel="noopener">◎ 인스타그램 @rich_mom272</a>
       </div>
     </div>
-    <p class="copyright">리치맘 무료 도구 · 마지막 업데이트 2026. 12. 18.</p>
+  </section>
+</main>
+
+<footer class="rm-footer" aria-label="RICH MOM 리치맘 무료 도구">
+  <div class="rm-footer-card">
+    <div class="rm-footer-top">
+      <a class="rm-brand" href="https://kimnamversion.github.io/Richmom/">
+        <span class="rm-mark" aria-hidden="true">리</span>
+        <span class="rm-brand-name">RICH MOM</span>
+        <span class="rm-brand-sub">리치맘 무료 도구</span>
+      </a>
+      <div class="rm-footer-actions">
+        <a class="rm-btn" href="https://kimnamversion.github.io/Richmom/">← 도구 홈</a>
+        <button type="button" class="rm-btn" data-rm-share>이 페이지 공유</button>
+      </div>
+    </div>
+    <div class="rm-about">
+      <p>리치맘은 1인 사업자와 소규모 셀러가 가격과 수익 구조를 스스로 확인할 수 있도록 실무 도구를 만듭니다. 이 계산기는 회원가입도, 설치도 필요 없습니다. 입력한 값은 서버로 보내지 않고 브라우저 안에서만 계산되며, 어디에도 저장되지 않습니다.</p>
+      <p class="rm-tiny">계산 결과는 참고용입니다. 실제 정산 금액은 판매처 정산 내역과 세무 안내를 기준으로 확인해 주세요. 추가했으면 하는 기능이나 계산 결과가 이상한 부분은 리치맘 앱 채팅으로 알려 주세요.</p>
+    </div>
+    <nav class="rm-nav" aria-label="리치맘 무료 도구 페이지">
+      <a href="https://kimnamversion.github.io/Richmom/">도구 홈</a>
+      <a href="https://kimnamversion.github.io/Richmom/margin-calculator/">마진 계산기</a>
+      <a href="https://kimnamversion.github.io/Richmom/number-merge/">숫자 머지</a>
+    </nav>
+    <div class="rm-channels">
+      <a href="https://www.youtube.com/@aesops_office?utm_source=richmom_tools&amp;utm_medium=referral&amp;utm_campaign=margin_calculator" target="_blank" rel="noopener">▶ 유튜브 「이솝의 사무실」 ↗</a>
+      <a href="https://www.instagram.com/rich_mom272/?utm_source=richmom_tools&amp;utm_medium=referral&amp;utm_campaign=margin_calculator" target="_blank" rel="noopener">◎ 인스타그램 @rich_mom272 ↗</a>
+    </div>
+    <p class="rm-copy">© 2026 RICH MOM · 리치맘 무료 도구 · 마지막 업데이트 2026. 12. 18.</p>
   </div>
 </footer>
 
@@ -912,6 +1035,61 @@
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
+  }
+})();
+</script>
+
+<!-- RICH MOM 공유 버튼 (Web Share API → 안 되면 URL 복사) -->
+<script>
+(function () {
+  "use strict";
+  var buttons = document.querySelectorAll("[data-rm-share]");
+  if (!buttons.length) return;
+  function label(btn, text) {
+    if (!btn) return;
+    if (!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
+    btn.textContent = text;
+    clearTimeout(btn._rmT);
+    btn._rmT = setTimeout(function () { btn.textContent = btn.getAttribute("data-label"); }, 1900);
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand ? document.execCommand("copy") : false;
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyUrl(url) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(url).then(function () { return true; }, function () { return legacyCopy(url); });
+    }
+    return Promise.resolve(legacyCopy(url));
+  }
+  for (var i = 0; i < buttons.length; i++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        var url = window.location.href.split("#")[0];
+        var title = document.title;
+        if (navigator.share) {
+          navigator.share({ title: title, text: title, url: url }).then(function () {
+            label(btn, "공유 완료");
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            copyUrl(url).then(function (ok) { label(btn, ok ? "링크 복사됨" : "복사 실패"); });
+          });
+        } else {
+          copyUrl(url).then(function (ok) { label(btn, ok ? "링크 복사됨" : "복사 실패"); });
+        }
+      });
+    })(buttons[i]);
   }
 })();
 </script>
