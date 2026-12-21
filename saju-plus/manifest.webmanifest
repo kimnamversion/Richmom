@@ -1,0 +1,16 @@
+{
+  "name": "리치맘 사주플러스 — 사주팔자(만세력)·궁합·2027 운세",
+  "short_name": "사주플러스",
+  "description": "무료로 사주팔자 8글자·오행 균형·오늘의 한 줄 운세·궁합 점수를 보고, 5대 영역 정밀 풀이·궁합 심층 리포트·2027 신년/월별 운세는 990원부터 여는 리치맘 사주 웹앱.",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f4ec",
+  "theme_color": "#f7f4ec",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
