@@ -311,7 +311,14 @@
   .face-step{margin-top:14px}
   .face-h{font-size:14px;margin:0 0 8px;color:#2c343d;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .face-row{display:flex;flex-direction:column;gap:5px}
-  .face-file{font-size:13.5px;background:#fff;border:1px dashed #c9bfa8;border-radius:10px;padding:9px 10px;width:100%}
+  .face-pick{display:flex;flex-wrap:wrap;gap:8px}
+  .face-pick label{position:relative;flex:1 1 150px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 12px;border-radius:11px;font-size:15px;font-weight:800;cursor:pointer;text-align:center;user-select:none;line-height:1.25}
+  .face-cam-btn{background:var(--teal);color:#fff;border:1px solid var(--teal);box-shadow:0 3px 10px rgba(15,118,110,.22)}
+  .face-cam-btn:hover{filter:brightness(1.06)}
+  .face-pick label:focus-within{outline:2px solid rgba(15,118,110,.45);outline-offset:2px}
+  .face-album-btn{background:#fff;color:#3d4650;border:1px dashed #c9bfa8}
+  .face-file-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0}
+  .face-cam-note{margin-top:6px}
   .face-dir-seg{display:flex;width:100%}.face-dir-seg label{flex:1;text-align:center;padding:9px 6px;font-size:13.5px}
   .face-manual{margin-top:12px;padding:12px;border:1px dashed #d8c08e;border-radius:13px;background:#fffaf0}
   .face-result-grid{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
@@ -572,9 +579,13 @@
     <div class="face-step">
       <h3 class="face-h">1. 내 얼굴 사진 <span class="tarot-count" id="face-me-status">미분석</span></h3>
       <div class="face-row">
-        <label class="lab" for="face-file-me">정면 사진 (이마·눈썹이 보이게, 밝은 곳)</label>
-        <input type="file" id="face-file-me" accept="image/*" class="face-file">
+        <span class="lab">정면 사진 (이마·눈썹이 보이게, 밝은 곳)</span>
+        <div class="face-pick" id="face-pick-me">
+          <label class="face-cam-btn" for="face-cam-me">📷 바로 사진 찍기<input type="file" id="face-cam-me" accept="image/*" capture="user" class="face-file-sr" aria-label="전면 카메라로 내 얼굴 사진 바로 찍기"></label>
+          <label class="face-album-btn" for="face-file-me">🖼️ 앨범/파일 선택<input type="file" id="face-file-me" accept="image/*" class="face-file-sr" aria-label="앨범 또는 파일에서 내 얼굴 사진 선택"></label>
+        </div>
       </div>
+      <p class="hint face-cam-note">📷 휴대폰에서는 <b>바로 사진 찍기</b>를 누르면 <b>전면 카메라</b>가 바로 열려요. PC 등 카메라 촬영을 지원하지 않는 기기에서는 파일 선택 창으로 대체돼요.</p>
       <p class="hint">사진은 기기 메모리 안에서만 스타일링 가이드와 Before/After 미리보기에 쓰여요. 새 사진을 올리거나 초기화하면 즉시 메모리에서 비우며, 서버 전송·저장은 하지 않아요.</p>
     </div>
     <div class="face-step">
@@ -683,9 +694,13 @@
     <h2 id="h-face-gung">2인 관상 궁합 — 두 사람 사진 비교 <small>점수 무료</small></h2>
     <p class="hint">상대의 사진은 <b>동의받은 사진만</b> 올려 주세요. 두 사진 모두 이 기기 안에서만 분석하고 즉시 비워요.</p>
     <div class="face-row">
-      <label class="lab" for="face-file-partner">상대 얼굴 사진 (정면)</label>
-      <input type="file" id="face-file-partner" accept="image/*" class="face-file">
+      <span class="lab">상대 얼굴 사진 (정면)</span>
+      <div class="face-pick" id="face-pick-partner">
+        <label class="face-cam-btn" for="face-cam-partner">📷 바로 사진 찍기<input type="file" id="face-cam-partner" accept="image/*" capture="user" class="face-file-sr" aria-label="전면 카메라로 상대 얼굴 사진 바로 찍기"></label>
+        <label class="face-album-btn" for="face-file-partner">🖼️ 앨범/파일 선택<input type="file" id="face-file-partner" accept="image/*" class="face-file-sr" aria-label="앨범 또는 파일에서 상대 얼굴 사진 선택"></label>
+      </div>
     </div>
+    <p class="hint face-cam-note">📷 휴대폰에서는 <b>바로 사진 찍기</b>로 <b>전면 카메라</b>가 바로 열리고, PC 등에서는 파일 선택 창으로 대체돼요. 내 사진도 위 <b>1. 내 얼굴 사진</b>에서 📷로 바로 찍을 수 있어요.</p>
     <div class="row" style="margin-top:8px">
       <div class="field"><label class="lab" for="face-rel">관계</label><select id="face-rel"><option value="연인" selected>연인</option><option value="썸">썸</option><option value="배우자">배우자</option><option value="친구">친구</option><option value="직장동료">직장 동료</option><option value="가족">가족</option></select></div>
       <div class="field grow"><label class="lab">&nbsp;</label><button type="button" class="btn-primary" id="btn-face-gung" style="width:100%">관상 궁합 보기</button></div>
@@ -4507,10 +4522,10 @@ if (typeof globalThis !== 'undefined') { globalThis.SAJU_FACE = SAJU_FACE; }
     btnProfile1Save: $('btn-profile-1-save'), btnProfile1Load: $('btn-profile-1-load'), btnProfile2Save: $('btn-profile-2-save'), btnProfile2Load: $('btn-profile-2-load'),
     recordCompare: $('record-compare'), recordList: $('record-list'),
     signupModal: $('signup-modal'), signupTitle: $('signup-title'), signupName: $('signup-name'), signupNote: $('signup-note'), btnSignupClose: $('btn-signup-close'), btnSignupKakao: $('btn-signup-kakao'), btnSignupGoogle: $('btn-signup-google'),
-    secFace: $('sec-face'), faceFileMe: $('face-file-me'), faceMeStatus: $('face-me-status'), faceDirWealth: $('face-dir-wealth'), faceDirLove: $('face-dir-love'), faceDirTrust: $('face-dir-trust'),
+    secFace: $('sec-face'), faceFileMe: $('face-file-me'), faceCamMe: $('face-cam-me'), faceMeStatus: $('face-me-status'), faceDirWealth: $('face-dir-wealth'), faceDirLove: $('face-dir-love'), faceDirTrust: $('face-dir-trust'),
     faceMsg: $('face-msg'), faceEngineMsg: $('face-engine-msg'), faceManual: $('face-manual'), fmShape: $('fm-shape'), fmForehead: $('fm-forehead'), fmEyes: $('fm-eyes'), fmSmile: $('fm-smile'), fmBrow: $('fm-brow'), btnFaceManual: $('btn-face-manual'),
     secFaceFree: $('sec-face-free'), faceDiagram: $('face-diagram'), faceType: $('face-type'), faceTypeDesc: $('face-type-desc'), faceScoreRow: $('face-score-row'), faceSummary: $('face-summary'), faceMetrics: $('face-metrics'), faceFreeTip: $('face-free-tip'), faceCompare: $('face-compare'), faceGate: $('face-gate'), btnFaceSave: $('btn-face-save'), btnFaceCompare: $('btn-face-compare'),
-    secFaceGung: $('sec-face-gung'), faceFilePartner: $('face-file-partner'), faceRel: $('face-rel'), btnFaceGung: $('btn-face-gung'), faceGungStatus: $('face-gung-status'), faceGungMsg: $('face-gung-msg'),
+    secFaceGung: $('sec-face-gung'), faceFilePartner: $('face-file-partner'), faceCamPartner: $('face-cam-partner'), faceRel: $('face-rel'), btnFaceGung: $('btn-face-gung'), faceGungStatus: $('face-gung-status'), faceGungMsg: $('face-gung-msg'),
     secFaceGungFree: $('sec-face-gung-free'), fgRing: $('fg-ring'), fgScore: $('fg-score'), fgGrade: $('fg-grade'), fgHeadline: $('fg-headline'), fgNames: $('fg-names'), fgHarmony: $('fg-harmony'), fgNote: $('fg-note'), btnFgOpen: $('btn-fg-open'),
     secFacePremium: $('sec-face-premium'), faceLockStatus: $('face-lock-status'), facePayBox: $('face-pay-box'), btnFaceBuyX: $('btn-face-buy-X'), btnFaceBuyA: $('btn-face-buy-A'), faceCodeInput: $('face-code-input'), btnFaceUnlock: $('btn-face-unlock'), faceUnlockMsg: $('face-unlock-msg'),
     faceDeepLocked: $('face-deep-locked'), faceTeaser: $('face-teaser'), btnFaceOpen: $('btn-face-open'), faceDeepBody: $('face-deep-body'), faceDeepStyle: $('face-deep-style'), faceDeepSaju: $('face-deep-saju'), faceDeepGung: $('face-deep-gung'), btnPrintFace: $('btn-print-face'),
@@ -6559,9 +6574,18 @@ if (typeof globalThis !== 'undefined') { globalThis.SAJU_FACE = SAJU_FACE; }
   el.btnSignupKakao.addEventListener('click', function(){ signup('kakao'); });
   el.btnSignupGoogle.addEventListener('click', function(){ signup('google'); });
   el.signupModal.addEventListener('click', function(ev){ if (ev && ev.target === el.signupModal) closeSignup(); });
-  /* 관상 이벤트 */
-  el.faceFileMe.addEventListener('change', function(){ var f = el.faceFileMe.files && el.faceFileMe.files[0]; if (f) handleFaceFile('me', f); });
-  el.faceFilePartner.addEventListener('change', function(){ var f = el.faceFilePartner.files && el.faceFilePartner.files[0]; if (f) handleFaceFile('partner', f); });
+  /* 관상 이벤트 — 앨범/파일 선택과 📷 바로 사진 찍기(전면 카메라) 모두 같은 분석 핸들러로 연결 */
+  function faceInputPicked(input, which){
+    var f = input && input.files && input.files[0];
+    if (!f) return;
+    handleFaceFile(which, f);
+    /* 같은 이름의 사진(카메라 촬영 image.jpg 등)을 다시 찍어도 change가 다시 발생하도록 입력값 비움 */
+    try { input.value = ''; } catch (e) {}
+  }
+  el.faceFileMe.addEventListener('change', function(){ faceInputPicked(el.faceFileMe, 'me'); });
+  el.faceCamMe.addEventListener('change', function(){ faceInputPicked(el.faceCamMe, 'me'); });
+  el.faceFilePartner.addEventListener('change', function(){ faceInputPicked(el.faceFilePartner, 'partner'); });
+  el.faceCamPartner.addEventListener('change', function(){ faceInputPicked(el.faceCamPartner, 'partner'); });
   el.faceDirWealth.addEventListener('change', function(){ if (el.faceDirWealth.checked) setFaceDir('wealth'); });
   el.faceDirLove.addEventListener('change', function(){ if (el.faceDirLove.checked) setFaceDir('love'); });
   el.faceDirTrust.addEventListener('change', function(){ if (el.faceDirTrust.checked) setFaceDir('trust'); });
