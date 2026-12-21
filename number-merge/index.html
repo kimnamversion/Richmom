@@ -16,14 +16,15 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <!-- ============================================================
-     [분석 설정 슬롯] — 현재 비활성(외부 요청 0건)
-     · GA4 측정 ID(G-로 시작)를 받으면 아래 RICHMOM_GA4_ID 값 한 곳에만 넣으세요.
-     · 값이 비어 있으면 gtag 스크립트를 불러오지 않습니다(가짜 ID 없음).
+     [분석 설정 슬롯] — GA4 연결됨 (G-7E1LETJXBH · 익명 방문·클릭 통계)
+     · 아래 RICHMOM_GA4_ID 값 한 곳에서만 측정 ID를 바꿉니다.
+     · 값이 비어 있으면 gtag 스크립트를 불러오지 않습니다.
+     · 입력한 계산값·생년월일·사진 데이터는 어디로도 전송하지 않습니다.
      · 유입 주소의 utm_source·utm_medium·utm_campaign·utm_content·utm_term은
-       이 탭의 sessionStorage("richmom.utm.v1")에만 기록합니다(서버 전송 없음).
+       이 탭의 sessionStorage("richmom.utm.v1")에만 기록합니다.
      ============================================================ -->
 <script>
-window.RICHMOM_GA4_ID = ""; /* ← GA4 측정 ID를 여기에 1줄로 입력: 예 "G-AB12CD34EF" */
+window.RICHMOM_GA4_ID = "G-7E1LETJXBH"; /* 리치맘 GA4 측정 ID */
 (function () {
   "use strict";
   try {
@@ -403,7 +404,7 @@ window.RICHMOM_GA4_ID = ""; /* ← GA4 측정 ID를 여기에 1줄로 입력: �
     </div>
   </div>
 
-  <p class="game-foot">한 수에 많이 합칠수록 콤보 배수가 올라가고, 1,500점마다 레벨업해요.<br>최고 기록은 이 브라우저에 저장됩니다 · <b>리치맘</b> 숫자 퍼즐 v1.0</p>
+  <p class="game-foot">한 수에 많이 합칠수록 콤보 배수가 올라가고, 1,500점마다 레벨업해요.<br>최고 기록은 이 브라우저에 저장됩니다 · 방문·클릭 통계에는 익명 Google Analytics(GA4) 쿠키가 사용됩니다 · <b>리치맘</b> 숫자 퍼즐 v1.0</p>
 
   <footer class="rm-footer" aria-label="RICH MOM 리치맘 무료 도구">
     <div class="rm-footer-card">

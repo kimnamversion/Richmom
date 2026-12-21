@@ -23,24 +23,24 @@ robots.txt                    크롤링 허용 + sitemap 위치
 
 - 순수 정적 파일이며 빌드 단계가 없습니다. `main` 브랜치 루트를 그대로 GitHub Pages로 서빙합니다.
 - 외부 라이브러리·폰트·이미지 요청이 없어 오프라인에서도 동작합니다.
-- 서버 전송, 쿠키, 계정 기능이 없습니다. 입력값은 사용자 브라우저에만 남습니다.
+- 계정 기능이 없고 입력값은 사용자 브라우저에만 남습니다. 방문·클릭 통계에만 익명 Google Analytics(GA4 · `G-7E1LETJXBH`) 쿠키를 사용하며, 입력값·생년월일·얼굴 사진은 전송하지 않습니다.
 
 ## 수정 방법
 
 해당 폴더의 `index.html`을 고쳐 `main`에 푸시하면 1~2분 뒤 사이트에 반영됩니다.
 
-## 분석(GA4) 켜는 방법 — 1줄
+## 분석(GA4) — 연결됨 (`G-7E1LETJXBH`)
 
 각 페이지 `<head>`의 `[분석 설정 슬롯]`에 있습니다.
 
 ```js
-window.RICHMOM_GA4_ID = ""; /* ← 여기에 GA4 측정 ID(G-…)를 넣으면 바로 동작 */
+window.RICHMOM_GA4_ID = "G-7E1LETJXBH"; /* 리치맘 GA4 측정 ID */
 ```
 
-- 값이 비어 있으면 gtag 스크립트를 불러오지 않습니다(외부 요청 0건, 가짜 ID 없음).
-- 유입 주소의 `utm_source`·`utm_medium`·`utm_campaign`·`utm_content`·`utm_term`은 외부 전송 없이
-  그 탭의 `sessionStorage("richmom.utm.v1")`에만 기록합니다.
-- GA4를 켜면 이 안내를 허브 소개 문구에도 반영합니다.
+- 값이 비어 있으면 gtag 스크립트를 불러오지 않습니다.
+- 방문·클릭 통계를 위해 익명 GA4 쿠키가 사용되며, 입력값·생년월일·사진은 전송하지 않습니다.
+- 사주플러스는 익명 방문 통계(GA4) 외에 퍼널 이벤트(`saju_free_done`·`cross_free_done`·`face_free_done`·`pay_click`·`code_unlock`)만 보내고, 크몽 오프라인 소장본(`index-full.html`)에서는 GA4를 불러오지 않습니다.
+- 유입 주소의 `utm_source`·`utm_medium`·`utm_campaign`·`utm_content`·`utm_term`은 그 탭의 `sessionStorage("richmom.utm.v1")`에만 기록합니다.
 
 ## 링크·UTM 규칙
 

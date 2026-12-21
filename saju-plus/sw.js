@@ -1,5 +1,5 @@
 /* 리치맘 사주플러스 — 오프라인용 서비스 워커 (같은 출처의 파일만 캐시, 서버 전송 없음) */
-var CACHE = 'richmom-sajuplus-v1';
+var CACHE = 'richmom-sajuplus-v2';
 var FILES = ['./index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', function(e){
